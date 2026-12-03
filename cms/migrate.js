@@ -51,6 +51,9 @@ function photoEdits(db){const t=now(),upd=db.prepare('UPDATE docs SET data=?,pub
   if(r.slug==='page:home')go(r,o=>{if(Array.isArray(o.sections))o.sections=o.sections.filter(s=>s.key!=='testimonials');if(/placeholder/.test(o.heroImage||''))o.heroImage=''});
   else if(r.slug==='page:about')go(r,o=>{if(/placeholder/.test(o.heroImage||''))o.heroImage='';if(/placeholder photo/.test(o.imageAlt||''))o.imageAlt='Portrait of Raja Hamza Pervaiz'});
   else if(r.slug==='profile')go(r,o=>{delete o.testimonials;if(!o.photo||/placeholder/.test(o.photo))o.photo='assets/profile.jpg';if(/placeholder photo/.test(o.photoAlt||''))o.photoAlt='Portrait of Raja Hamza Pervaiz'})}}
-const STEPS=[['certifications_v1',certifications],['site_edits_20261118',siteEdits],['home_edits_20261119',homeEdits],['photo_edits_20261119',photoEdits]];
+function analyticsEdits(db){const t=now(),r=db.prepare("SELECT * FROM docs WHERE collection='single' AND slug='seo'").get();if(!r)return;
+ const f=j=>{if(!j)return j;const o=JSON.parse(j);if(!o.gaId)o.gaId='G-X8TGHDFFYH';if(!o.googleVerification)o.googleVerification='8eKoblcZMlp5UJ-rnyvALsSaig7uwXs9UpcB6Geaudw';if(!o.siteUrl||/example\.com/.test(o.siteUrl))o.siteUrl='https://www.rajahamzapervaiz.com';return JSON.stringify(o)};
+ db.prepare('UPDATE docs SET data=?,published=?,updated_at=? WHERE id=?').run(f(r.data),f(r.published),t,r.id)}
+const STEPS=[['certifications_v1',certifications],['site_edits_20261118',siteEdits],['home_edits_20261119',homeEdits],['photo_edits_20261119',photoEdits],['analytics_20261203',analyticsEdits]];
 function run(db){const done=k=>db.prepare('SELECT 1 FROM meta WHERE key=?').get(k);let n=0;for(const[k,fn]of STEPS){if(done(k))continue;fn(db);db.prepare('INSERT INTO meta(key,value) VALUES(?,?)').run(k,now());n++}return n}
 module.exports={run,EXPERIENCE,EMAIL};

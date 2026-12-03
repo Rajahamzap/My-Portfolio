@@ -63,7 +63,8 @@ seo:{key:'seo',label:'SEO Settings',fields:[
  T('siteNoindex','Block ALL search engines from the whole site',{type:'toggle',group:'Robots',danger:true,help:'Adds noindex to every page and disallows crawling. Only use this for staging.'}),T('robotsExtra','Extra robots.txt lines (one per line)',{type:'textarea',group:'Robots',max:1000}),
  T('sitemapEnabled','Generate sitemap.xml',{type:'toggle',group:'Sitemap'}),T('sitemapArticles','Include published articles in the sitemap',{type:'toggle',group:'Sitemap'}),
  T('personSchema','Add Person and WebSite structured data to the Home page',{type:'toggle',group:'Structured data'}),T('personJobTitle','Person job title',{group:'Structured data',max:200}),T('schemaEntities','Add Service and project structured data where enabled on each item',{type:'toggle',group:'Structured data'}),
- T('googleVerification','Google Search Console verification code',{group:'Verification',max:120,pattern:'^[A-Za-z0-9_-]*$'}),T('bingVerification','Bing Webmaster verification code',{group:'Verification',max:120,pattern:'^[A-Za-z0-9_-]*$'})]}};
+ T('googleVerification','Google Search Console verification code',{group:'Verification',max:120,pattern:'^[A-Za-z0-9_-]*$'}),T('bingVerification','Bing Webmaster verification code',{group:'Verification',max:120,pattern:'^[A-Za-z0-9_-]*$'}),
+ T('gaId','Google Analytics 4 Measurement ID',{group:'Analytics',max:20,pattern:'^(G-[A-Z0-9]{4,16})?$',help:'Looks like G-XXXXXXXXXX. Leave empty to turn Analytics off. Added to every public page when you publish.'})]}};
 ['home','about','services','portfolio','resources','certifications','contact'].forEach(p=>{SCHEMAS['page:'+p]=pageSchema(p)});
 const COLLECTIONS={
 projects:{label:'Project',statuses:['draft','published','archived'],fields:[
